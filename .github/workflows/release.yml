@@ -13,6 +13,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # setuptools-scm needs the tag to compute the version
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -22,5 +24,23 @@ jobs:
         run: |
           pip install dist/*.whl
           python -c "import zigpy_blz; print(f'zigpy-blz {zigpy_blz.__version__} built OK')"
-      # Publishing happens from bouffalolab/zigpy-blz, not this fork.
-      # This workflow only validates the build.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    # PyPI Trusted Publishing: no token is stored; PyPI trusts this repo, this workflow and the "pypi" environment.
+    needs: build-check
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/zigpy-blz
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
