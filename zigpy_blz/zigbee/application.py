@@ -50,6 +50,9 @@ APS_RETRYABLE_STATUSES = {
 
 class ControllerApplication(zigpy.application.ControllerApplication):
     """ControllerApplication for BouffaloLab BLZ protocol based adapters."""
+
+    DISPLAY_NAME = "BLZ"
+    DESCRIPTION = "Bouffalo Lab Zigbee: BL702/BL704/BL706 NCP"
     _probe_configs = [
         {zigpy.config.CONF_DEVICE_BAUDRATE: 2000000},
     ]
