@@ -33,6 +33,9 @@ classifiers = [
 [tool.setuptools.packages.find]
 exclude = ["tests", "tests.*"]
 
+[project.entry-points."zigpy.radio"]
+blz = "zigpy_blz.zigbee.application:ControllerApplication"
+
 [tool.setuptools_scm]
 write_to = "zigpy_blz/_version.py"
 fallback_version = "0+unknown"
